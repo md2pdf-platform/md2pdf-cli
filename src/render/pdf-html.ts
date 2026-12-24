@@ -279,6 +279,10 @@ function resolveSvgCustomProperties(html: string): string {
     const blockEnd = closeIdx + '</svg>'.length;
 
     const props = parseCustomProperties(style);
+    // Mermaid's font stack falls back to Arimo/Arial, which weasyprint
+    // resolves to a system sans that mismatches the document font. Pin
+    // the --mermaid-fontFamily hook to Inter so diagram text matches.
+    props.set('--mermaid-fontFamily', "'Inter', sans-serif");
     const block = processSvgBlock(
       html.slice(m.index, blockEnd),
       tag,

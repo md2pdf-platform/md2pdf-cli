@@ -62,7 +62,7 @@ export function getPrintWeasyCss(): Promise<string> {
   return readAssetText(join('css', 'print-weasy.css'));
 }
 
-/** @font-face rules with woff2 data URIs for the bundled font pack. */
+/** @font-face rules with woff data URIs for the bundled font pack. */
 export function getPrintFontsCss(): Promise<string> {
   return readAssetText(join('generated', 'print-fonts.css'));
 }

@@ -166,6 +166,15 @@ describe('prepareHtmlForWeasyPrint', () => {
       expect(out).toContain('fill="#ffffff"');
     });
 
+    it('pins --mermaid-fontFamily to Inter for diagram text', () => {
+      const html = mermaidSvg(
+        '--_ff:var(--mermaid-fontFamily,Arimo, Arial, sans-serif)',
+        'font-family="var(--_ff)"',
+      );
+      const out = prepareHtmlForWeasyPrint(html);
+      expect(out).toContain(`font-family="'Inter', sans-serif"`);
+    });
+
     it('leaves svgs without custom properties untouched', () => {
       const html =
         '<svg viewBox="0 0 1 1"><rect fill="red" width="1" height="1"/></svg>';

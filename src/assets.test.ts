@@ -36,7 +36,7 @@ describe('generated assets', () => {
   it('print-fonts.css carries bundled @font-face rules', async () => {
     const css = await getPrintFontsCss();
     expect(css).toContain('@font-face');
-    expect(css).toContain('data:font/woff2;base64,');
+    expect(css).toContain('data:font/woff;base64,');
   });
 
   it('katex fonts directory holds woff2 binaries', async () => {

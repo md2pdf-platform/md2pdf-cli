@@ -9,7 +9,7 @@
  * Outputs:
  *   assets/generated/document.css     — getDocumentCss() output, font URLs intact
  *   assets/generated/katex-fonts/     — KaTeX woff2+ttf files for embedFontUrls
- *   assets/generated/print-fonts.css  — @font-face rules with woff2 data URIs
+ *   assets/generated/print-fonts.css  — @font-face rules with woff data URIs
  */
 
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,28 +23,30 @@ const root = join(here, '..');
 const generatedDir = join(root, 'assets', 'generated');
 const katexFontsDir = join(generatedDir, 'katex-fonts');
 
-/** Font sources transformed into print-fonts.css: package + weights. */
-const PRINT_FONT_SOURCES: ReadonlyArray<{ pkg: string; weights: readonly string[] }> = [
-  { pkg: '@fontsource/inter', weights: ['400', '400-italic', '500', '600', '700', '700-italic'] },
-  { pkg: '@fontsource/jetbrains-mono', weights: ['400', '400-italic', '700'] },
-];
-
 /**
- * Rewrites `url(./files/*.woff2)` references inside a fontsource stylesheet
- * to base64 data URIs and drops the `.woff` fallback entries (WeasyPrint
- * reads woff2 through fontTools; keeping woff would double the asset size).
+ * Font faces for the PDF font pack: full-coverage woff binaries under
+ * `assets/fonts/`. Each file merges every @fontsource unicode-range
+ * subset for its weight, so one @font-face covers all scripts.
+ * Subset faces cannot be used: WeasyPrint selects a single face per
+ * family and weight, so digits, punctuation and Latin glyphs fell out
+ * of Cyrillic runs and rendered via fallback fonts or not at all.
  */
-function embedFontsourceCss(cssPath: string): string {
-  let css = readFileSync(cssPath, 'utf8');
-  const filesDir = dirname(cssPath);
-
-  css = css.replace(/,\s*url\(\.\/files\/[^)]+\.woff\)\s*format\('woff'\)/g, '');
-  css = css.replace(/url\(\.\/files\/([^)]+)\)/g, (_match, file: string) => {
-    const data = readFileSync(join(filesDir, 'files', file)).toString('base64');
-    return `url(data:font/woff2;base64,${data})`;
-  });
-  return css;
-}
+const PRINT_FONT_FACES: ReadonlyArray<{
+  family: string;
+  file: string;
+  weight: number;
+  style: 'normal' | 'italic';
+}> = [
+  { family: 'Inter', file: 'inter-400.woff', weight: 400, style: 'normal' },
+  { family: 'Inter', file: 'inter-400-italic.woff', weight: 400, style: 'italic' },
+  { family: 'Inter', file: 'inter-500.woff', weight: 500, style: 'normal' },
+  { family: 'Inter', file: 'inter-600.woff', weight: 600, style: 'normal' },
+  { family: 'Inter', file: 'inter-700.woff', weight: 700, style: 'normal' },
+  { family: 'Inter', file: 'inter-700-italic.woff', weight: 700, style: 'italic' },
+  { family: 'JetBrains Mono', file: 'jetbrains-mono-400.woff', weight: 400, style: 'normal' },
+  { family: 'JetBrains Mono', file: 'jetbrains-mono-400-italic.woff', weight: 400, style: 'italic' },
+  { family: 'JetBrains Mono', file: 'jetbrains-mono-700.woff', weight: 700, style: 'normal' },
+];
 
 function main(): void {
   mkdirSync(katexFontsDir, { recursive: true });
@@ -67,12 +69,20 @@ function main(): void {
     }
   }
 
+  const fontsDir = join(root, 'assets', 'fonts');
   const fontCssParts: string[] = [];
-  for (const { pkg, weights } of PRINT_FONT_SOURCES) {
-    for (const weight of weights) {
-      const cssPath = join(root, 'node_modules', pkg, `${weight}.css`);
-      fontCssParts.push(`/* ${pkg} ${weight} */\n${embedFontsourceCss(cssPath)}`);
-    }
+  for (const { family, file, weight, style } of PRINT_FONT_FACES) {
+    const data = readFileSync(join(fontsDir, file)).toString('base64');
+    fontCssParts.push(
+      `/* ${family} ${weight}${style === 'italic' ? ' italic' : ''} */\n` +
+        '@font-face {\n' +
+        `  font-family: '${family}';\n` +
+        `  font-style: ${style};\n` +
+        `  font-weight: ${weight};\n` +
+        '  font-display: swap;\n' +
+        `  src: url(data:font/woff;base64,${data}) format('woff');\n` +
+        '}',
+    );
   }
   writeFileSync(join(generatedDir, 'print-fonts.css'), fontCssParts.join('\n'));
 
