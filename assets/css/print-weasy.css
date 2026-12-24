@@ -52,6 +52,8 @@
  * comes out as a solid black square regardless of state. The PDF
  * pipeline rewrites task-list inputs to .md2pdf-checkbox spans; these
  * rules draw the GitHub-style box and check mark from borders alone.
+ * `vertical-align: middle` centers the box on the text x-height; a
+ * negative em shift leaves the box visibly above the glyphs.
  */
 .markdown-body .md2pdf-checkbox {
   display: inline-block;
@@ -60,7 +62,7 @@
   margin: 0 0.2em 0.25em -1.4em;
   border: 1px solid #59636e;
   border-radius: 3px;
-  vertical-align: -0.08em;
+  vertical-align: middle;
   position: relative;
 }
 

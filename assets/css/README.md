@@ -5,8 +5,10 @@ Authored stylesheets, committed to git and shipped verbatim.
 ## Contents
 
 - `cli-base.css` — shared base rules appended after the document
-  stylesheet for both HTML and PDF output (currently the `body` margin
-  reset that mirrors the web app's normalize step).
+  stylesheet for both HTML and PDF output: the `body` margin reset that
+  mirrors the web app's normalize step, and unordered-list marker
+  ordering by nesting depth (`square` at level 2, `circle` deeper)
+  matching the web preview.
 - `print-weasy.css` — WeasyPrint-only overrides appended last in the
   PDF stylesheet stack: neutralizes the `.markdown-body` column chrome
   (`max-width`, auto margins, padding) so content uses the full `@page`
