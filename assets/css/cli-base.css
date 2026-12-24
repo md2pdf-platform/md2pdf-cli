@@ -1,46 +1,7 @@
 /* Base rules shared by HTML and PDF output. Mirrors the margin reset the
- * web app gets from its global normalize stylesheet. */
+ * web app gets from its global normalize stylesheet. List markers and
+ * vertical rhythm live in core's document-extra.css (v0.1.3+). */
 
 body {
   margin: 0;
-}
-
-/*
- * Unordered list markers by nesting depth, mirroring the web preview
- * (markdown.scss): the browser default is disc -> circle -> square, the
- * design swaps the last two — squares at the second level, hollow
- * circles deeper down.
- */
-.markdown-body ul ul {
-  list-style-type: square;
-}
-
-.markdown-body ul ul ul {
-  list-style-type: circle;
-}
-
-/*
- * Uniform vertical rhythm inside lists. github-markdown-css adds
- * .25em between sibling items and 1rem around <p> wrappers in loose
- * lists, so gaps at nesting boundaries looked airier than same-level
- * ones. All items now share the base line pitch; paragraphs inside a
- * single item keep their separation.
- */
-.markdown-body li + li {
-  margin-top: 0;
-}
-
-.markdown-body li > p {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
-.markdown-body li > p + p {
-  margin-top: 1rem;
-}
-
-/* github-markdown-css gives task-list siblings an extra 0.25rem on top
- * of the generic li+li rule; zero it for the same uniform pitch. */
-.markdown-body .task-list-item + .task-list-item {
-  margin-top: 0;
 }
