@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">md2pdf-cli — Markdown to PDF and HTML from the terminal</title>
+  <desc id="desc">Dark terminal-themed hero: the md2pdf-cli name and value proposition on the left, an install command, and on the right a Markdown source card transforming into a rendered PDF page.</desc>
+
+  <rect width="1200" height="380" rx="28" fill="#0d1117"/>
+
+  <!-- Title block -->
+  <g id="title-block">
+    <text x="64" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="2.5" fill="#6a6fdc">OFFLINE MARKDOWN → PDF / HTML</text>
+    <text x="64" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="68" font-weight="700" fill="#f0f3f6">md2pdf-cli</text>
+    <rect x="430" y="114" width="11" height="48" rx="2" fill="#6a6fdc"/>
+    <text x="64" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" fill="#aeb7c2">Markdown in, deterministic PDF or standalone HTML out.</text>
+    <text x="64" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" fill="#aeb7c2">Same dialect as the md2pdf web app — zero runtime deps.</text>
+  </g>
+
+  <!-- Install chip -->
+  <g id="install-chip">
+    <rect x="64" y="252" width="576" height="92" rx="12" fill="#010409" stroke="#30363d"/>
+    <text x="86" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#c9d1d9"><tspan fill="#3fb950">$</tspan> npm i -g md2pdf-cli</text>
+    <text x="86" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" fill="#c9d1d9"><tspan fill="#3fb950">$</tspan> md2pdf report.md -t pdf</text>
+    <text x="86" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#8b949e">wrote report.pdf — 14 pages</text>
+  </g>
+
+  <!-- Source document card -->
+  <g id="source-card">
+    <rect x="704" y="72" width="172" height="236" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="720" y="100" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8b949e">report.md</text>
+    <rect x="720" y="114" width="92" height="9" rx="3" fill="#3d444d"/>
+    <rect x="720" y="140" width="136" height="5" rx="2.5" fill="#2d333b"/>
+    <rect x="720" y="152" width="120" height="5" rx="2.5" fill="#2d333b"/>
+    <rect x="720" y="164" width="132" height="5" rx="2.5" fill="#2d333b"/>
+    <rect x="722" y="184" width="6" height="6" rx="1.5" fill="#6a6fdc"/>
+    <rect x="736" y="182" width="104" height="5" rx="2.5" fill="#2d333b"/>
+    <rect x="722" y="202" width="6" height="6" rx="1.5" fill="#6a6fdc"/>
+    <rect x="736" y="200" width="96" height="5" rx="2.5" fill="#2d333b"/>
+    <rect x="720" y="222" width="140" height="52" rx="6" fill="#0d1117" stroke="#21262d"/>
+    <rect x="732" y="236" width="104" height="4" rx="2" fill="#2d333b"/>
+    <rect x="732" y="250" width="80" height="4" rx="2" fill="#2d333b"/>
+    <rect x="732" y="264" width="60" height="4" rx="2" fill="#2d333b"/>
+  </g>
+
+  <!-- Transformation arrow -->
+  <g id="transform-arrow">
+    <line x1="890" y1="190" x2="938" y2="190" stroke="#6a6fdc" stroke-width="2"/>
+    <path d="M938 190 L926 183 L926 197 Z" fill="#6a6fdc"/>
+    <text x="914" y="216" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#6a6fdc">pdf · html</text>
+  </g>
+
+  <!-- Rendered PDF page -->
+  <g id="pdf-page">
+    <rect x="960" y="61" width="180" height="272" rx="6" fill="#000000" opacity="0.18"/>
+    <rect x="956" y="56" width="180" height="272" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="972" y="78" width="108" height="10" rx="3" fill="#1f2328"/>
+    <rect x="972" y="102" width="132" height="5" rx="2.5" fill="#d0d7de"/>
+    <rect x="972" y="114" width="140" height="5" rx="2.5" fill="#d0d7de"/>
+    <rect x="972" y="126" width="128" height="5" rx="2.5" fill="#d0d7de"/>
+    <rect x="972" y="138" width="92" height="5" rx="2.5" fill="#d0d7de"/>
+    <rect x="972" y="160" width="58" height="22" rx="6" fill="#e8eaf8" stroke="#8f96d9"/>
+    <rect x="1050" y="160" width="58" height="22" rx="6" fill="#e8eaf8" stroke="#8f96d9"/>
+    <line x1="1030" y1="171" x2="1050" y2="171" stroke="#8f96d9" stroke-width="1.5"/>
+    <rect x="1011" y="206" width="58" height="22" rx="6" fill="#e8eaf8" stroke="#8f96d9"/>
+    <line x1="1001" y1="182" x2="1020" y2="206" stroke="#8f96d9" stroke-width="1.5"/>
+    <line x1="1079" y1="182" x2="1060" y2="206" stroke="#8f96d9" stroke-width="1.5"/>
+    <text x="1046" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#8b949e">1 / 1</text>
+  </g>
+  <text x="1046" y="358" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#8b949e">report.pdf</text>
+</svg>

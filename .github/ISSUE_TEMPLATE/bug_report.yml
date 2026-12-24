@@ -1,0 +1,78 @@
+name: Bug Report
+description: Report a defect in the CLI, PDF/HTML output, or environment detection
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please fill in the sections below so the
+        issue can be reproduced.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: PDF output drops Cyrillic glyphs when the document mixes scripts.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps, including the command line used.
+      placeholder: |
+        1. Run `md2pdf report.md -t pdf`.
+        2. Open the produced PDF and inspect page 2.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal Markdown input
+      description: |
+        A minimal Markdown document that triggers the problem. Remove any
+        private content. Leave empty if not applicable.
+      render: markdown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      description: Which part of the CLI does the bug affect?
+      options:
+        - CLI arguments / flags
+        - PDF output (WeasyPrint)
+        - HTML output
+        - Input handling (glob, stdin, batch)
+        - Output handling (naming, -o, --force)
+        - Environment detection (doctor, weasyprint resolution)
+        - Shell completions
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: For example, Node.js 24 on Windows 11, WeasyPrint version or install method.
+      placeholder: Node.js 24, WeasyPrint 70.0 (onedir)
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output
+      description: |
+        Any errors, warnings, or diagnostics produced (stderr). Leave empty
+        if there is nothing relevant.
+      render: text
+    validations:
+      required: false

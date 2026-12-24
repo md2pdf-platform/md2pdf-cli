@@ -1,0 +1,41 @@
+name: Feature Request
+description: Suggest a new capability or an improvement to an existing one
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the change you would like to see. Requests that explain the
+        underlying problem are easier to evaluate than requests for a
+        specific implementation.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: |
+        Describe the task or workflow that is currently difficult or
+        impossible. For example, an output format that is missing, or a
+        flag combination that does not behave as expected.
+      placeholder: I need a way to keep the source file name inside batch PDF output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: |
+        How you imagine the feature working: new flag, output mode,
+        configuration option, or subcommand.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches or workarounds you have tried.
+    validations:
+      required: false
