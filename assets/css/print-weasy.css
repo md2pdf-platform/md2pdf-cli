@@ -1,0 +1,34 @@
+/*
+ * WeasyPrint-only overrides, appended after document.css for PDF output.
+ * Screen/HTML output must not include this file: the web app renders with
+ * system fonts and the exported HTML keeps the .markdown-body column style.
+ */
+
+/*
+ * The standalone document template inlines
+ * `max-width: 980px; margin: 0 auto; padding: 2rem` on <main>. In print the
+ * page margins already come from the @page rule, so the column chrome is
+ * neutralized to let content use the full text area.
+ */
+.markdown-body {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Bundled font pack (assets/generated/print-fonts.css) takes precedence over
+ * the system stack so PDF output is identical on every machine. */
+.markdown-body {
+  font-family:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans',
+    Helvetica, Arial, sans-serif;
+}
+
+.markdown-body code,
+.markdown-body kbd,
+.markdown-body pre,
+.markdown-body samp {
+  font-family:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    'Liberation Mono', monospace;
+}

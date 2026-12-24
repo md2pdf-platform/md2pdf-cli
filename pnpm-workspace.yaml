@@ -1,0 +1,67 @@
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@rolldown/binding-android-arm-eabi@1.6.0'
+  - '@rolldown/binding-android-arm64@1.6.0'
+  - '@rolldown/binding-darwin-arm64@1.6.0'
+  - '@rolldown/binding-darwin-x64@1.6.0'
+  - '@rolldown/binding-freebsd-x64@1.6.0'
+  - '@rolldown/binding-linux-arm-gnueabihf@1.6.0'
+  - '@rolldown/binding-linux-arm64-gnu@1.6.0'
+  - '@rolldown/binding-linux-arm64-musl@1.6.0'
+  - '@rolldown/binding-linux-ppc64-gnu@1.6.0'
+  - '@rolldown/binding-linux-s390x-gnu@1.6.0'
+  - '@rolldown/binding-linux-x64-gnu@1.6.0'
+  - '@rolldown/binding-linux-x64-musl@1.6.0'
+  - '@rolldown/binding-openharmony-arm64@1.6.0'
+  - '@rolldown/binding-wasm32-wasi@1.6.0'
+  - '@rolldown/binding-win32-arm64-msvc@1.6.0'
+  - '@rolldown/binding-win32-x64-msvc@1.6.0'
+  - rolldown@1.6.0
+  - tsdown@0.23.12
+# pnpm settings for md2pdf-cli.
+#
+# The unified/remark/rehype ecosystem releases frequently and `^` ranges
+# float to newer minors on every fresh install. The CLI bundles
+# @overklassniy/md2pdf-core's TS sources, whose golden DOM-parity tests were
+# recorded against md2pdf-web's lockfile, so the whole markdown toolchain
+# subgraph is pinned to the exact versions the web app resolves. Bump these
+# deliberately, together with regenerated core goldens.
+overrides:
+  entities: 8.1.0
+  hast-util-from-html: 2.0.3
+  hast-util-from-parse5: 8.0.3
+  hast-util-raw: 9.1.0
+  hast-util-to-html: 9.0.5
+  hast-util-to-mdast: 10.1.2
+  hast-util-to-parse5: 8.0.1
+  hast-util-to-text: 4.0.2
+  hastscript: 9.0.1
+  highlight.js: 11.12.0
+  markdown-table: 3.0.4
+  mdast-util-definition-list: 2.0.0
+  mdast-util-directive: 3.1.0
+  mdast-util-find-and-replace: 3.0.2
+  mdast-util-from-markdown: 2.0.3
+  mdast-util-gfm-autolink-literal: 2.0.1
+  mdast-util-gfm-strikethrough: 2.0.0
+  mdast-util-gfm-table: 2.0.0
+  mdast-util-gfm-task-list-item: 2.0.0
+  mdast-util-to-hast: 13.2.1
+  mdast-util-to-markdown: 2.1.2
+  micromark: 4.0.2
+  micromark-core-commonmark: 2.0.3
+  micromark-extension-definition-list: 2.0.1
+  micromark-factory-space: 2.0.1
+  micromark-util-types: 2.0.2
+  parse5: 8.0.1
+  remark-definition-list: 2.0.0
+  remark-flexible-markers: 1.3.6
+  remark-github-blockquote-alert: 2.1.0
+  remark-smartypants: 3.0.3
+  stringify-entities: 4.0.4
+  unist-util-find-between: 1.2.3
+  unist-util-visit: 5.1.0
+  unist-util-visit-parents: 6.0.2
+  vfile-location: 5.0.3
+  vfile-message: 4.0.3

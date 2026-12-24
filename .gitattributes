@@ -1,0 +1,4 @@
+# Normalize line endings to LF in the working tree on every platform.
+# Markdown fixtures feed a byte-sensitive render pipeline (mermaid diagram
+# ids hash the fenced source), so CRLF checkouts must never reach tests.
+* text=auto eol=lf

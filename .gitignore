@@ -12,3 +12,6 @@ coverage/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Generated assets (regenerate with `pnpm assets:gen`)
+assets/generated/

@@ -1,0 +1,68 @@
+{
+  "name": "md2pdf-cli",
+  "version": "0.1.0",
+  "description": "Offline Markdown to PDF and HTML CLI sharing the md2pdf dialect via @overklassniy/md2pdf-core",
+  "keywords": [
+    "markdown",
+    "md2pdf",
+    "pdf",
+    "cli",
+    "weasyprint",
+    "mermaid",
+    "katex"
+  ],
+  "homepage": "https://github.com/md2pdf-platform/md2pdf-cli",
+  "bugs": "https://github.com/md2pdf-platform/md2pdf-cli/issues",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/md2pdf-platform/md2pdf-cli.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "md2pdf": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@12.4.2",
+  "scripts": {
+    "dev": "tsx src/bin.ts",
+    "build": "tsdown",
+    "prebuild": "tsx scripts/gen-assets.ts",
+    "predev": "tsx scripts/gen-assets.ts",
+    "pretest": "tsx scripts/gen-assets.ts",
+    "prepack": "tsx scripts/gen-assets.ts && tsdown",
+    "assets:gen": "tsx scripts/gen-assets.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@overklassniy/md2pdf-core": "github:md2pdf-platform/md2pdf-core#semver:^0.1.0",
+    "@types/node": "^26.6.2",
+    "commander": "^15.1.0",
+    "eslint": "^10.11.0",
+    "eslint-config-prettier": "^10.1.8",
+    "execa": "^10.2.1",
+    "globals": "^17.12.0",
+    "prettier": "^3.9.9",
+    "tinyglobby": "^0.2.17",
+    "tsdown": "^0.23.12",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.70.1",
+    "vitest": "^5.0.1"
+  }
+}

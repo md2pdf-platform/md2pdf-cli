@@ -1,0 +1,23 @@
+# assets/css/
+
+Authored stylesheets, committed to git and shipped verbatim.
+
+## Contents
+
+- `cli-base.css` — shared base rules appended after the document
+  stylesheet for both HTML and PDF output (currently the `body` margin
+  reset that mirrors the web app's normalize step).
+- `print-weasy.css` — WeasyPrint-only overrides appended last in the
+  PDF stylesheet stack: neutralizes the `.markdown-body` column chrome
+  (`max-width`, auto margins, padding) so content uses the full `@page`
+  text area, and pins `font-family` to the bundled Inter-first stack.
+  Never included in HTML output.
+
+## Dependencies
+
+- Concatenated by `scripts/gen-assets.ts` into
+  `assets/generated/document.css` (base only) and read directly by
+  `src/assets.ts` (`getCliBaseCss`, `getPrintWeasyCss`).
+- `document.css` (generated) already contains core's full print
+  fragmention rules (`break-inside: avoid`, `@media print` `.no-print`
+  handling); `print-weasy.css` must not duplicate them.

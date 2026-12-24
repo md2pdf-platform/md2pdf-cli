@@ -1,0 +1,6 @@
+/* Base rules shared by HTML and PDF output. Mirrors the margin reset the
+ * web app gets from its global normalize stylesheet. */
+
+body {
+  margin: 0;
+}
