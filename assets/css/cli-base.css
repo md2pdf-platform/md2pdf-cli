@@ -18,3 +18,15 @@ body {
 .markdown-body ul ul ul {
   list-style-type: circle;
 }
+
+/*
+ * Nested lists keep the same left edge as their parent: the marker
+ * shape (disc, square, circle) or the item number already carries the
+ * depth, so the per-level padding only produced a staircase indent.
+ */
+.markdown-body ul ul,
+.markdown-body ul ol,
+.markdown-body ol ul,
+.markdown-body ol ol {
+  padding-left: 0;
+}
