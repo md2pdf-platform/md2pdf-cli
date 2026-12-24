@@ -20,13 +20,27 @@ body {
 }
 
 /*
- * Nested lists keep the same left edge as their parent: the marker
- * shape (disc, square, circle) or the item number already carries the
- * depth, so the per-level padding only produced a staircase indent.
+ * Uniform vertical rhythm inside lists. github-markdown-css adds
+ * .25em between sibling items and 1rem around <p> wrappers in loose
+ * lists, so gaps at nesting boundaries looked airier than same-level
+ * ones. All items now share the base line pitch; paragraphs inside a
+ * single item keep their separation.
  */
-.markdown-body ul ul,
-.markdown-body ul ol,
-.markdown-body ol ul,
-.markdown-body ol ol {
-  padding-left: 0;
+.markdown-body li + li {
+  margin-top: 0;
+}
+
+.markdown-body li > p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.markdown-body li > p + p {
+  margin-top: 1rem;
+}
+
+/* github-markdown-css gives task-list siblings an extra 0.25rem on top
+ * of the generic li+li rule; zero it for the same uniform pitch. */
+.markdown-body .task-list-item + .task-list-item {
+  margin-top: 0;
 }

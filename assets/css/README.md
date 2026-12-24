@@ -8,8 +8,10 @@ Authored stylesheets, committed to git and shipped verbatim.
   stylesheet for both HTML and PDF output: the `body` margin reset that
   mirrors the web app's normalize step, unordered-list marker ordering
   by nesting depth (`square` at level 2, `circle` deeper) matching the
-  web preview, and flattened `padding-left` on nested lists so all
-  levels share one left edge (marker shape carries the depth).
+  web preview, and uniform vertical rhythm inside lists (`li+li`,
+  loose-list `li>p`, and `.task-list-item` sibling margins zeroed so
+  every item shares the base line pitch; paragraphs within one item
+  keep their separation).
 - `print-weasy.css` — WeasyPrint-only overrides appended last in the
   PDF stylesheet stack: neutralizes the `.markdown-body` column chrome
   (`max-width`, auto margins, padding) so content uses the full `@page`
