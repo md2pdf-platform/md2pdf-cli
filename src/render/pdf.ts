@@ -30,6 +30,7 @@ import {
 } from '../assets';
 import type { InputSource } from '../inputs';
 import { resolveLang, type DocumentComputation } from './document';
+import { prepareHtmlForWeasyPrint } from './pdf-html';
 import type { ResolveResult } from '../weasyprint/resolve';
 import { isPdfFile, runWeasyPrint } from '../weasyprint/runner';
 
@@ -118,7 +119,10 @@ export async function renderPdf(
 
   const html = buildStandaloneHtmlDocument({
     title: doc.title,
-    bodyHtml: doc.bodyHtml,
+    // WeasyPrint cannot resolve SVG var()/currentColor, form checkboxes
+    // or img dimension attributes the way browsers do; the body markup
+    // is rewritten for the paged renderer only.
+    bodyHtml: prepareHtmlForWeasyPrint(doc.bodyHtml),
     cssText,
     lang: resolveLang(doc, config.lang),
   });

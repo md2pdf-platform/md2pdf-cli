@@ -32,3 +32,51 @@
     'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
     'Liberation Mono', monospace;
 }
+
+/*
+ * github-markdown-css sets `line-height: 0` on sup/sub so raised text
+ * does not stretch the line box. WeasyPrint derives internal link
+ * annotation rectangles from the anchor's inline box, so a footnote
+ * reference (`<sup><a ...>`) collapses to zero height and its PDF link
+ * becomes unclickable. Restoring a real line height on the anchor itself
+ * keeps the annotation clickable without affecting line metrics — the
+ * sup's own line-height: 0 still governs the surrounding line box.
+ */
+.markdown-body sup a,
+.markdown-body sub a {
+  line-height: 1.2;
+}
+
+/*
+ * WeasyPrint has no form-control rendering: <input type="checkbox">
+ * comes out as a solid black square regardless of state. The PDF
+ * pipeline rewrites task-list inputs to .md2pdf-checkbox spans; these
+ * rules draw the GitHub-style box and check mark from borders alone.
+ */
+.markdown-body .md2pdf-checkbox {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin: 0 0.2em 0.25em -1.4em;
+  border: 1px solid #59636e;
+  border-radius: 3px;
+  vertical-align: -0.08em;
+  position: relative;
+}
+
+.markdown-body .md2pdf-checkbox--checked {
+  background-color: #0969da;
+  border-color: #0969da;
+}
+
+.markdown-body .md2pdf-checkbox--checked::after {
+  content: '';
+  position: absolute;
+  left: 0.16em;
+  top: 0.02em;
+  width: 0.26em;
+  height: 0.48em;
+  border: solid #ffffff;
+  border-width: 0 0.11em 0.11em 0;
+  transform: rotate(45deg);
+}

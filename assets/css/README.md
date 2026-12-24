@@ -10,8 +10,11 @@ Authored stylesheets, committed to git and shipped verbatim.
 - `print-weasy.css` — WeasyPrint-only overrides appended last in the
   PDF stylesheet stack: neutralizes the `.markdown-body` column chrome
   (`max-width`, auto margins, padding) so content uses the full `@page`
-  text area, and pins `font-family` to the bundled Inter-first stack.
-  Never included in HTML output.
+  text area, pins `font-family` to the bundled Inter-first stack, keeps
+  footnote links inside `sup`/`sub` clickable (WeasyPrint collapses
+  their zero-height inline boxes into dead link annotations), and draws
+  `.md2pdf-checkbox` task-list boxes that replace native checkbox
+  inputs in the PDF HTML. Never included in HTML output.
 
 ## Dependencies
 
